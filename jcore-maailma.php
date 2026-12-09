@@ -4,7 +4,6 @@
  * Description:       A global content post type and block.
  * Version:           1.6.7
  * Requires at least: 6.7
- * Tested up to:      7.0
  * Requires PHP:      8.2
  * Author:            J&Co Digital
  * Author URI:        https://jco.fi
@@ -42,6 +41,20 @@ require_once __DIR__ . '/class-rest-controller.php';
 require_once __DIR__ . '/post-type.php';
 require_once __DIR__ . '/content.php';
 require_once __DIR__ . '/timber.php';
+
+/**
+ * Loads the translations bundled in languages/.
+ *
+ * Just-in-time loading only reads wp-content/languages/, where these
+ * translations are not installed.
+ */
+add_action(
+	'init',
+	function () {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The translations ship with the plugin, not from WordPress.org.
+		load_plugin_textdomain( 'jcore-maailma', false, dirname( plugin_basename( JCORE_MAAILMA_PLUGIN_FILE ) ) . '/languages' );
+	}
+);
 
 /**
  * Let Jcore know we are loaded.
