@@ -4,14 +4,29 @@
 
 	let timeout;
 
+	// navigator.clipboard only exists on HTTPS; plain HTTP sites use the old way.
+	const copy = (text) => {
+		if (navigator.clipboard) {
+			return navigator.clipboard.writeText(text);
+		}
+		const area = document.createElement("textarea");
+		area.value = text;
+		area.style.position = "fixed";
+		area.style.opacity = "0";
+		document.body.appendChild(area);
+		area.select();
+		const copied = document.execCommand("copy");
+		area.remove();
+		return copied ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+	};
+
 	// Delegated, so rows that Quick Edit replaces keep working.
 	document.addEventListener("click", (event) => {
 		const button = event.target.closest(".jcore-copy-slug");
 		if (!button) return;
 		event.preventDefault();
 		const text = button.textContent;
-		navigator.clipboard
-			.writeText(text)
+		copy(text)
 			.then(() => {
 				toast.classList.add("show");
 				clearTimeout(timeout);
