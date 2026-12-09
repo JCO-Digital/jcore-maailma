@@ -4,7 +4,7 @@ Tags: global content, reusable content, block, timber, polylang
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.6.7
+Stable tag: 1.7.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,24 @@ Pass `false` as the second argument: `get_global_content( 'footer-disclaimer', f
 No. The post type is not public. It exists only to be placed in other content or templates.
 
 == Changelog ==
+
+= 1.7.0 (2026-12-09) =
+
+* Feature: slug - keep slugs stable and edit them in Quick Edit
+* Fix: i18n - load the translations bundled with the plugin
+* Fix: admin - show a failed slug copy in the toast instead of an alert
+* Fix: security - let only editors manage global content and hide it from the REST API
+* Fix: admin - copy the slug on sites without HTTPS
+* Fix: twig - keep jcore_global_content output unescaped with autoescape on
+* Fix: plugin - run without the update client and keep $config out of globals
+* Fix: i18n - use the plugin's text domain in the admin strings
+* Fix: block - remove the Additional CSS class field
+* Fix: content - show the whole item and find slugs made of digits
+* Style: format scripts and styles with wp-scripts
+* Build: release - ship only the files the plugin runs on
+* CI: lint, build and run Plugin Check on pull requests
+* Maintenance: pass Plugin Check
+* Maintenance: drop an invalid post type support and match the composer license
 
 = 1.6.7 (2026-11-02) =
 

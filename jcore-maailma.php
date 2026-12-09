@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       JCORE Maailma
  * Description:       A global content post type and block.
- * Version:           1.6.7
+ * Version:           1.7.0
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Author:            J&Co Digital
