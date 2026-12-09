@@ -7,17 +7,21 @@
 	"main": "build/index.js",
 	"scripts": {
 		"build": "wp-scripts build --blocks-manifest --experimental-modules",
-		"format": "wp-scripts format",
-		"lint:css": "wp-scripts lint-style",
-		"lint:js": "wp-scripts lint-js",
+		"format": "wp-scripts format src js",
+		"lint:css": "wp-scripts lint-style 'src/**/*.scss' 'css/**/*.css'",
+		"lint:js": "wp-scripts lint-js src js",
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"start": "wp-scripts start --blocks-manifest --experimental-modules",
 		"watch": "concurrently -c red --names ' maailma' 'pnpm start'",
 		"env:start": "pnpm dlx @wordpress/env start",
 		"env:stop": "pnpm dlx @wordpress/env stop",
-		"make-pot": "pnpm dlx @wp-blocks/make-pot@1.6.3 . languages/",
-		"make-json": "pnpm --package='@wp-blocks/make-pot@1.6.3' makejson build/ languages/"
+		"make-pot": "wp i18n make-pot . languages/jcore-maailma.pot --domain=jcore-maailma --slug=jcore-maailma --exclude=vendor,node_modules,src,release,dist,.wp",
+		"make-json": "pnpm dlx --package='@wp-blocks/make-pot@1.6.3' makejson build/ languages/",
+		"lint:php": "composer lint",
+		"check": "pnpm lint:js && pnpm lint:css && pnpm lint:php",
+		"i18n": "pnpm make-pot && pnpm make-mo && pnpm make-json",
+		"make-mo": "wp i18n make-mo languages languages"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^30.15.0",
@@ -26,5 +30,5 @@
 	"dependencies": {
 		"@jcodigital/jcore-media": "^1.0.0"
 	},
-	"packageManager": "pnpm@10.11.0+sha512.6540583f41cc5f628eb3d9773ecee802f4f9ef9923cc45b69890fb47991d4b092964694ec3a4f738a420c918a333062c8b925d312f42e4f0c263eb603551f977"
+	"packageManager": "pnpm@11.3.0"
 }

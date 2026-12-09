@@ -17,6 +17,13 @@
     <rule ref="WordPress-Extra">
         <exclude name="WordPress.PHP.YodaConditions" />
     </rule>
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="jcore-maailma"/>
+            </property>
+        </properties>
+    </rule>
     <rule ref="Generic.CodeAnalysis.AssignmentInCondition">
         <exclude
 			name="Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition"

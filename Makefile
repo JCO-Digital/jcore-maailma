@@ -18,8 +18,10 @@ build:
 	pnpm build
 
 release:
-	mkdir -p release
-	zip release/jcore-maailma.zip -r * -x @.zipexclude
+	rm -rf release/jcore-maailma
+	mkdir -p release/jcore-maailma
+	rsync -a --exclude=.distignore --exclude-from=.distignore ./ release/jcore-maailma/
+	cd release && zip -qr jcore-maailma.zip jcore-maailma
 
 watch:
 	pnpm run watch

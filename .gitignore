@@ -5,3 +5,10 @@ audit.log
 release/
 vendor/
 *.zip
+
+# Generated translations; .po files are committed.
+/languages/*.pot
+/languages/*.mo
+/languages/*.json
+/languages/*.l10n.php
+/dist/

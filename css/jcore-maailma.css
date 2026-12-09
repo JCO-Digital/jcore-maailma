@@ -12,9 +12,11 @@
 	z-index: 100000;
 	pointer-events: none;
 }
+
 #jcore-copy-toast.show {
 	opacity: 1;
 }
+
 .jcore-copy-slug {
 	cursor: pointer;
 }
