@@ -29,6 +29,7 @@
 /composer.lock
 /package.json
 /pnpm-lock.yaml
+/pnpm-workspace.yaml
 
 # Developer documentation. readme.txt is the one that ships.
 /README.md
