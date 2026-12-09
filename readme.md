@@ -13,7 +13,7 @@ JCORE Maailma (Finnish for "world") enables you to create reusable content block
 - **Polylang Integration**: Built-in support for multilingual content
 - **Timber/Twig Integration**: Custom Twig function for use in templates
 - **PHP Helper Functions**: Programmatically access global content
-- **Automatic Slug Generation**: Post slugs are automatically generated from titles
+- **Stable Slugs**: The slug is generated from the title on first publish and stays the same when the title changes. Change it in Quick Edit; old slugs keep working
 
 ## Requirements
 
@@ -32,7 +32,7 @@ JCORE Maailma (Finnish for "world") enables you to create reusable content block
 
 1. Navigate to **Global Content** in the WordPress admin menu
 2. Click **Add New Global Content**
-3. Enter a title (this will be used as the slug for referencing)
+3. Enter a title (the slug used for referencing is made from it when you first publish)
 4. Add your content using the block editor
 5. Publish the content
 

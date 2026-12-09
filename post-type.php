@@ -87,12 +87,51 @@ add_action(
 	function ( $column, $post_id ) {
 		if ( 'slug' === $column ) {
 			$slug = get_post_field( 'post_name', $post_id );
+			if ( '' === $slug ) {
+				// WordPress makes the slug from the title when the item is first published.
+				printf( '<span class="description">%s</span>', esc_html__( 'Set on publish', 'jcore-maailma' ) );
+				return;
+			}
 			printf(
 				'<button type="button" class="jcore-copy-slug" title="%s">%s</button>',
 				esc_attr__( 'Click to copy', 'jcore' ),
 				esc_html( $slug )
 			);
 		}
+	},
+	10,
+	2
+);
+
+/**
+ * Lets the slug be changed in Quick Edit.
+ *
+ * The slug is made from the title when the item is first published and is not
+ * changed after that, because templates and blocks refer to it. The post type
+ * is not viewable, so WordPress hides its own slug field in both the editor and
+ * Quick Edit; this adds one to Quick Edit only. WordPress fills an input named
+ * `post_name` from the row's inline data, and saves it with the rest of the
+ * Quick Edit form.
+ */
+add_action(
+	'quick_edit_custom_box',
+	function ( $column, $post_type ) {
+		if ( 'slug' !== $column || JCORE_MAAILMA_POST_TYPE !== $post_type ) {
+			return;
+		}
+		?>
+		<fieldset class="inline-edit-col-left">
+			<div class="inline-edit-col">
+				<label>
+					<span class="title"><?php esc_html_e( 'Slug', 'jcore-maailma' ); ?></span>
+					<span class="input-text-wrap"><input type="text" name="post_name" value="" autocomplete="off" spellcheck="false" /></span>
+				</label>
+				<p class="description">
+					<?php esc_html_e( 'Templates and blocks that use the old slug keep working.', 'jcore-maailma' ); ?>
+				</p>
+			</div>
+		</fieldset>
+		<?php
 	},
 	10,
 	2

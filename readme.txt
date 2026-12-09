@@ -17,8 +17,8 @@ JCORE Maailma (Finnish for "world") adds a Global Content post type. Each global
 **Editing**
 
 * Global content is managed under the Global Content menu in wp-admin, using the block editor.
-* The post slug is generated from the title and kept unique, so it can be used as a stable reference.
-* The post list shows a sortable Slug column with a copy button.
+* The post slug is generated from the title when the item is first published, and does not change when the title does, so it can be used as a stable reference.
+* The post list shows a sortable Slug column with a copy button. The slug can be changed in Quick Edit; templates and blocks that use an old slug keep working.
 
 **Placing content**
 
@@ -42,7 +42,7 @@ Updates are delivered through the JCORE update service.
 
 = How do I reference a global content post from code? =
 
-Use the slug shown in the Slug column of the post list. Both the PHP function and the Twig function accept a slug or a post ID.
+Use the slug shown in the Slug column of the post list. If the slug is later changed, the old one still finds the item. Both the PHP function and the Twig function accept a slug or a post ID.
 
 `{{ jcore_global_content('footer-disclaimer') }}`
 
