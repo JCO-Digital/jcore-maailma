@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // The slug finds the same item on every site, the id is the fallback for
 // blocks saved before the slug was stored.
 $slug    = sanitize_title( $attributes['selectedSlug'] ?? '' );
-$content = '' !== $slug ? get_global_content( $slug ) : '';
+$content = get_global_content_by_slug( $slug );
 if ( '' === $content ) {
 	$content = get_global_content( (int) ( $attributes['selectedPostId'] ?? 0 ) );
 }
