@@ -53,13 +53,17 @@ add_filter(
 	}
 );
 
-$config = new UpdateConfig(
-	pluginFile: JCORE_MAAILMA_PLUGIN_FILE,
-	slug: 'jcore-maailma',
-	version: PluginHelper::getVersion( JCORE_MAAILMA_PLUGIN_FILE ),
-	apiBaseUrl: 'https://update.jcore.fi/v1',
-);
-( new PluginUpdateHooks( $config ) )->register();
+// A source checkout without `composer install` has no update client: run without it.
+if ( class_exists( UpdateConfig::class ) ) {
+	( new PluginUpdateHooks(
+		new UpdateConfig(
+			pluginFile: JCORE_MAAILMA_PLUGIN_FILE,
+			slug: 'jcore-maailma',
+			version: PluginHelper::getVersion( JCORE_MAAILMA_PLUGIN_FILE ),
+			apiBaseUrl: 'https://update.jcore.fi/v1',
+		)
+	) )->register();
+}
 
 add_action(
 	'admin_enqueue_scripts',
@@ -71,7 +75,7 @@ add_action(
 			return;
 		}
 
-		$version = PluginHelper::getVersion( JCORE_MAAILMA_PLUGIN_FILE );
+		$version = class_exists( PluginHelper::class ) ? PluginHelper::getVersion( JCORE_MAAILMA_PLUGIN_FILE ) : false;
 
 		wp_enqueue_style(
 			'jcore-maailma',
@@ -164,8 +168,8 @@ function set_script_translations() {
 			continue;
 		}
 
-		$name       = $block_json['name'];
-		$textdomain = $block_json['textdomain'];
+		$name       = $block_json['name'] ?? '';
+		$textdomain = $block_json['textdomain'] ?? '';
 		if ( empty( $textdomain ) || empty( $name ) ) {
 			continue;
 		}
