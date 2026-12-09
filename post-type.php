@@ -17,7 +17,7 @@ add_action(
 		register_post_type(
 			JCORE_MAAILMA_POST_TYPE,
 			array(
-				'labels'           => array(
+				'labels'                => array(
 					'name'                     => __( 'Global Content', 'jcore-maailma' ),
 					'singular_name'            => __( 'Global Content', 'jcore-maailma' ),
 					'menu_name'                => __( 'Global Content', 'jcore-maailma' ),
@@ -48,13 +48,17 @@ add_action(
 					'item_link'                => __( 'Global Content Link', 'jcore-maailma' ),
 					'item_link_description'    => __( 'A link to a global content.', 'jcore-maailma' ),
 				),
-				'public'           => false,
-				'show_ui'          => true,
-				'supports'         => array( 'title', 'editor', 'revisions' ),
-				'show_in_rest'     => true,
-				'menu_icon'        => 'dashicons-admin-site-alt3',
-				'rewrite'          => false,
-				'delete_with_user' => false,
+				'public'                => false,
+				'show_ui'               => true,
+				'supports'              => array( 'title', 'editor', 'revisions' ),
+				'show_in_rest'          => true,
+				'rest_controller_class' => Rest_Controller::class,
+				// Global content can appear on any page, so it takes the page
+				// capabilities: only Editors and Administrators manage it.
+				'capability_type'       => 'page',
+				'menu_icon'             => 'dashicons-admin-site-alt3',
+				'rewrite'               => false,
+				'delete_with_user'      => false,
 			)
 		);
 	}
