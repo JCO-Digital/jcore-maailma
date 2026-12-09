@@ -154,7 +154,10 @@ add_action(
 	function () {
 		$screen = get_current_screen();
 		if ( $screen && 'edit-' . JCORE_MAAILMA_POST_TYPE === $screen->id ) {
-			echo '<div id="jcore-copy-toast">';
+			printf(
+				'<div id="jcore-copy-toast" role="status" data-error="%s">',
+				esc_attr__( 'Copying failed. Select the slug and copy it by hand.', 'jcore-maailma' )
+			);
 			echo esc_html__( 'Slug copied to clipboard!', 'jcore-maailma' );
 			echo '</div>';
 		}
