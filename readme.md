@@ -17,7 +17,7 @@ JCORE Maailma (Finnish for "world") enables you to create reusable content block
 
 ## Requirements
 
-- WordPress 6.7 or higher (tested up to 7.0)
+- WordPress 6.7 or higher (tested up to 7.2)
 - PHP 8.2 or higher
 
 ## Installation
