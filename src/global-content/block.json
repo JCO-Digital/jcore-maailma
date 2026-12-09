@@ -19,7 +19,8 @@
 	},
 	"example": {},
 	"supports": {
-		"html": false
+		"html": false,
+		"customClassName": false
 	},
 	"textdomain": "jcore-maailma",
 	"editorScript": "file:./index.js",
